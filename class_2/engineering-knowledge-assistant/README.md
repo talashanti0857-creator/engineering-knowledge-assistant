@@ -109,3 +109,9 @@ uv run pre-commit run --all-files
 
 Do not weaken or delete acceptance tests to obtain a green build. Keep
 `.venv/`, secrets, IDE files, local documents and SQLite databases out of Git.
+
+## Known Limitations
+
+- **Scanned PDFs:** The text extractor uses `pypdf`, which only extracts text that is typed. It will not read text from images (scanned PDFs). OCR is out of scope for this milestone.
+- **Keyword Search:** The search endpoint uses SQLite `LIKE` for literal substring matching. It does not understand synonyms or semantic meaning.
+- **Error Handling:** If a file fails to extract during ingestion, it is skipped and reported in the `skipped` count without crashing the whole process.

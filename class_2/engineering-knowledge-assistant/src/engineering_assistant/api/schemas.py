@@ -2,26 +2,24 @@
 
 from pydantic import BaseModel
 
-
-class DocumentResponse(BaseModel):
+class DocumentOut(BaseModel):
     id: int
-    name: str
+    filename: str
     relative_path: str
     extension: str
     size_bytes: int
     sha256: str
     created_at: str
 
-
-class IngestResponse(BaseModel):
+class IngestResult(BaseModel):
     discovered: int
     indexed: int
     skipped: int
 
-
-class SearchResultResponse(BaseModel):
-    document_id: int
-    document_name: str
-    relative_path: str
+class SearchResult(BaseModel):
+    chunk_id: int
     chunk_index: int
     text: str
+    document_id: int
+    filename: str
+    relative_path: str

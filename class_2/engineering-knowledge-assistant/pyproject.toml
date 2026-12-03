@@ -19,8 +19,17 @@ build-backend = "hatchling.build"
 packages = ["src/engineering_assistant"]
 
 [dependency-groups]
-dev = ["ipykernel", "mypy", "pre-commit", "ruff"]
-test = ["httpx", "pytest", "pytest-cov"]
+dev = [
+    "ipykernel",
+    "mypy",
+    "pre-commit",
+    "ruff",
+]
+test = [
+    "httpx",
+    "pytest",
+    "pytest-cov",
+]
 
 [tool.ruff]
 line-length = 88

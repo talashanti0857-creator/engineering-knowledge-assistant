@@ -1,16 +1,26 @@
 """Split extracted document text into deterministic overlapping chunks."""
 
 
-def chunk_text(text: str, max_chars: int = 1_000, overlap: int = 150) -> list[str]:
-    """Split normalized text into ordered character windows.
+import re
 
-    Requirements:
-    - Return [] for empty or whitespace-only text.
-    - Collapse runs of whitespace to one space before chunking.
-    - No chunk may exceed max_chars.
-    - Consecutive chunks should overlap by the requested amount where possible.
-    - Raise ValueError for max_chars <= 0, overlap < 0, or overlap >= max_chars.
+def chunk_text(text: str, max_chars: int = 1000, overlap: int = 150) -> list[str]:
+    if max_chars <= 0:
+        raise ValueError("max_chars must be positive")
+    if overlap < 0 or overlap >= max_chars:
+        raise ValueError("overlap must be >= 0 and < max_chars")
 
-    TODO: implement this function.
-    """
-    raise NotImplementedError("TODO: implement chunk_text")
+    # Normalize whitespace: any run of spaces/tabs/newlines -> single space
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    if not cleaned:
+        return []
+
+    chunks = []
+    step = max_chars - overlap
+    start = 0
+    while start < len(cleaned):
+        end = start + max_chars
+        chunks.append(cleaned[start:end])
+        if end >= len(cleaned):
+            break
+        start += step
+    return chunks
