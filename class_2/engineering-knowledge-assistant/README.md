@@ -109,3 +109,4 @@ uv run pre-commit run --all-files
 
 Do not weaken or delete acceptance tests to obtain a green build. Keep
 `.venv/`, secrets, IDE files, local documents and SQLite databases out of Git.
+# Engineering Knowledge Assistant
